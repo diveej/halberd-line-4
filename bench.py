@@ -84,7 +84,7 @@ def camera(trays,leave_out='',straighten=False,match_the_light=False,scoring='10
     B.cam=dict(trays=''.join(t),out=tuple(b for b in out if b in every),learn=learn,straight=bool(straighten),match=bool(match_the_light),how=HOW.get(scoring,scoring),scoring=scoring,cutoff=float(cutoff)); t0=time.time(); _map('F')
     _say(f'The camera learned from {len(learn)} boards: trays {", ".join(t)}'+(f', without {", ".join(B.cam["out"])}' if B.cam['out'] else '')+'.')
     if odd: _say('Not in the trays you ticked, so nothing changed for:',', '.join(odd))
-    if re.search(r'\d',re.sub(r'[A-Za-z]+\s*-?\s*\d+','',leave_out)): _say('A number in Leave these boards out has no letter, so the camera skipped it. Add the tray\'s letter, like D007.')
+    if re.search(r'\d',re.sub(r'[A-Za-z]+\s*-?\s*\d+','',leave_out)): _say('A number in Leave these boards out has no letter, so the camera skipped it. Add the tray\'s letter, like A003.')
     if 'E' in t and not B.monday: _say("If you're on Mission 2 or 3, untick Tray E. It doesn't get filled until Sunday night.")
     _say(f'Scoring: {scoring}.  Cutoff: {cutoff:g}.  Straighten: {"on" if straighten else "off"}.  Match the light: {"on" if match_the_light else "off"}.')
 def _overlay(ax,b,title=''):
